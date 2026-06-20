@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BarberApp - Reserva tu cita</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BarberApp">
+    <link rel="apple-touch-icon" href="/icons/icon-152.png">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0f2f5;min-height:100vh;padding:20px}.container{max-width:1200px;margin:0 auto}
+        @media(max-width:768px){body{padding:10px}.auth-container,.barberia-selector{margin:20px auto;padding:25px}.header{flex-direction:column;gap:15px;text-align:center}.user-info{justify-content:center}.barberos-grid{grid-template-columns:1fr;gap:15px}.servicios{justify-content:center}.servicio-btn,.horario-btn{padding:8px 16px;font-size:14px}.days-grid{gap:5px}.day-cell{font-size:12px}.calendario h3{font-size:14px}.barbero-card{padding:15px}.barbero-info{flex-direction:column;text-align:center}.barbero-telefono{flex-direction:column;align-items:center}}
+        @media(max-width:480px){.days-grid{gap:3px}.day-cell{font-size:10px}.horarios-grid{grid-template-columns:repeat(3,1fr)}}
+        .auth-container,.barberia-selector{max-width:500px;margin:50px auto;background:#fff;border-radius:20px;padding:40px;box-shadow:0 20px 40px rgba(0,0,0,0.1)}.auth-title{font-size:28px;margin-bottom:30px;text-align:center;color:#333}.input-group{margin-bottom:20px}.input-group input,.barberia-selector select{width:100%;padding:12px 15px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px}.auth-btn,.select-barberia-btn{width:100%;padding:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;margin-bottom:10px}.switch-auth{text-align:center;color:#667eea;cursor:pointer;margin-top:15px}
+        .header{background:#fff;border-radius:15px;padding:20px 30px;margin-bottom:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,0.1)}.logo{font-size:24px;font-weight:700;color:#333}.logo span{color:#667eea}.user-info{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.user-name{font-weight:500;color:#333;background:#f0f2f5;padding:8px 15px;border-radius:20px}.action-buttons{display:flex;gap:10px;flex-wrap:wrap}.btn-mis-citas{background:#4caf50;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-weight:500}.logout-btn,.change-barberia-btn{background:#f44336;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer}.change-barberia-btn{background:#667eea;margin-right:0}
+        .citas-panel{background:#fff;border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.1);margin-bottom:30px}.citas-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px}.citas-header h2{color:#333;font-size:22px}.citas-grid{display:flex;flex-direction:column;gap:15px}.cita-card{background:#f8f9ff;border-radius:16px;padding:20px;border-left:5px solid #667eea;transition:all .2s;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}.cita-card:hover{transform:translateX(5px);box-shadow:0 5px 15px rgba(0,0,0,0.05)}.cita-info{flex:1}.cita-info h3{color:#333;margin-bottom:8px;font-size:18px}.cita-details{display:flex;flex-wrap:wrap;gap:15px;margin-top:8px;color:#666;font-size:14px}.cita-details span{display:flex;align-items:center;gap:5px}.cita-estado{display:inline-block;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600}.estado-confirmada{background:#e8f5e9;color:#2e7d32}.estado-cancelada{background:#ffebee;color:#c62828}.cita-actions{display:flex;gap:10px;flex-wrap:wrap}.btn-whatsapp-cita{background:#25D366;color:#fff;border:none;padding:8px 18px;border-radius:25px;cursor:pointer;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;gap:6px}.btn-whatsapp-cita:hover{background:#128C7E;transform:scale(1.02)}.btn-cancelar-cita{background:#fff;border:2px solid #f44336;color:#f44336;padding:8px 18px;border-radius:25px;cursor:pointer;font-weight:600;transition:all .2s}.btn-cancelar-cita:hover{background:#f44336;color:#fff}.citas-empty{text-align:center;padding:50px;color:#999;background:#fafafa;border-radius:16px}.back-button{background:#f0f0f0;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;margin-bottom:20px;font-size:14px;color:#333}.back-button:hover{background:#e0e0e0}
+        .barberos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:25px;margin-bottom:30px}
+        .barbero-card{background:#fff;border-radius:20px;overflow:hidden;transition:transform .3s,box-shadow .3s;box-shadow:0 5px 15px rgba(0,0,0,0.1);display:flex;flex-direction:column}
+        .barbero-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px rgba(0,0,0,0.15)}
+        .barbero-image{height:220px;background-size:cover;background-position:center}
+        .barbero-info{padding:20px;background:#fff;flex:1;display:flex;flex-direction:column}
+        .barbero-nombre{font-size:22px;font-weight:700;margin-bottom:5px;color:#1a1a2e}
+        .barbero-especialidad{color:#667eea;font-size:13px;font-weight:600;margin-bottom:15px;display:inline-block;background:#e0e7ff;padding:5px 14px;border-radius:20px;align-self:flex-start}
+        .barbero-telefono{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:10px 12px;background:#f8fafc;border-radius:12px;flex-wrap:wrap;gap:10px}
+        .barbero-telefono-info{display:flex;align-items:center;gap:8px}
+        .barbero-telefono-info span{color:#64748b;font-size:13px}
+        .barbero-telefono-info strong{color:#1e293b;font-size:14px}
+        .btn-whatsapp-small{background:#25D366;color:#fff;border:none;padding:8px 16px;border-radius:25px;font-size:13px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;font-weight:500}.btn-whatsapp-small:hover{background:#128C7E;transform:scale(1.02)}
+        .seleccionar-btn{background:#667eea;color:#fff;border:none;padding:14px 20px;border-radius:30px;cursor:pointer;width:100%;font-weight:600;font-size:15px;transition:all .2s;margin-top:5px}.seleccionar-btn:hover{background:#5a67d8;transform:scale(1.01)}
+        .reserva-panel{background:#fff;border-radius:15px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,0.1);margin-top:20px}.servicios-container{margin-bottom:30px}.servicios-titulo{font-size:18px;font-weight:600;margin-bottom:15px;color:#333}.servicios{display:flex;gap:15px;flex-wrap:wrap;margin-bottom:20px}.servicio-btn,.horario-btn{padding:12px 24px;border:2px solid #e0e0e0;background:#fff;border-radius:10px;cursor:pointer;transition:all .3s;color:#333;font-weight:500}.servicio-btn:hover,.horario-btn:hover{border-color:#667eea;background:#f0f0ff}.servicio-btn.selected,.horario-btn.selected{background:#667eea;color:#fff;border-color:#667eea}.horario-btn.disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through;background:#f5f5f5}
+        .days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:20px 0}.day-cell{aspect-ratio:1;border:2px solid #e0e0e0;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:#fff;transition:all .3s;color:#333;font-weight:500}.day-cell:hover:not(.disabled){border-color:#667eea;background:#f0f0ff}.day-cell.selected{background:#667eea;color:#fff;border-color:#667eea}.day-cell.disabled{opacity:.3;cursor:not-allowed;background:#f5f5f5}
+        .horarios-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px;margin:20px 0}.reservar-btn{width:100%;padding:15px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:600;cursor:pointer;transition:transform .2s}.reservar-btn:hover:not(:disabled){transform:translateY(-2px)}.reservar-btn:disabled{opacity:.5;cursor:not-allowed}
+        .toast{position:fixed;bottom:20px;right:20px;background:#333;color:#fff;padding:15px 25px;border-radius:10px;z-index:1000;animation:slideIn .3s ease}.toast.success{background:#4caf50}.toast.error{background:#f44336}@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
+        .loading{text-align:center;padding:40px;background:#fff;border-radius:15px;color:#666;font-size:18px}.barberia-info-header{background:linear-gradient(135deg,#667eea15,#764ba215);padding:15px 20px;border-radius:15px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border:1px solid #667eea30}.barberia-nombre-header{font-size:18px;font-weight:700;color:#667eea}
+        .info-reserva{background:#f8f9fa;padding:15px;border-radius:10px;margin-bottom:20px;border-left:4px solid #667eea}
+        .refresh-btn{background:#667eea;color:#fff;border:none;padding:8px 16px;border-radius:8px;cursor:pointer;margin-left:10px;font-size:12px}
+        .update-notification{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:15px 25px;border-radius:12px;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,0.3);display:none;align-items:center;gap:15px;max-width:90%}
+        .update-notification button{background:#667eea;color:#fff;border:none;padding:8px 20px;border-radius:8px;cursor:pointer;font-weight:600}
+        .update-notification button:hover{background:#5a67d8}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div id="barberiaSelector" class="barberia-selector">
+        <div class="auth-title">✂️ BarberApp</div>
+        <p style="text-align:center;margin-bottom:25px;color:#666;">Selecciona tu barbería favorita</p>
+        <div class="input-group"><select id="barberiaSelect"><option value="">Cargando barberías...</option></select></div>
+        <button class="select-barberia-btn" id="confirmarBarberiaBtn">Continuar →</button>
+    </div>
+    <div id="authScreen" class="auth-container" style="display:none;">
+        <div class="auth-title">✂️ BarberApp</div>
+        <div id="loginForm">
+            <div class="input-group"><input type="email" id="loginEmail" placeholder="Correo electrónico"></div>
+            <div class="input-group"><input type="password" id="loginPassword" placeholder="Contraseña"></div>
+            <button class="auth-btn" id="loginBtn">Iniciar Sesión</button>
+            <div class="switch-auth" id="showRegisterBtn">¿No tienes cuenta? Regístrate</div>
+        </div>
+        <div id="registerForm" style="display:none;">
+            <div class="input-group"><input type="text" id="regNombre" placeholder="Nombre completo"></div>
+            <div class="input-group"><input type="email" id="regEmail" placeholder="Correo electrónico"></div>
+            <div class="input-group"><input type="tel" id="regTelefono" placeholder="Teléfono"></div>
+            <div class="input-group"><input type="password" id="regPassword" placeholder="Contraseña"></div>
+            <button class="auth-btn" id="registerBtn">Registrarse</button>
+            <div class="switch-auth" id="showLoginBtn">¿Ya tienes cuenta? Inicia Sesión</div>
+        </div>
+    </div>
+    <div id="appContent" style="display:none;">
+        <div class="header">
+            <div class="logo">✂️ Barber<span>App</span></div>
+            <div class="user-info">
+                <span class="user-name" id="userName"></span>
+                <div class="action-buttons">
+                    <button class="btn-mis-citas" id="verMisCitasBtn">📋 Mis Citas</button>
+                    <button class="change-barberia-btn" id="cambiarBarberiaBtn">🔄 Cambiar Barbería</button>
+                    <button class="logout-btn" id="logoutBtn">Cerrar Sesión</button>
+                </div>
+            </div>
+        </div>
+        <div id="barberiaInfoHeader" class="barberia-info-header">
+            <span class="barberia-nombre-header" id="currentBarberiaNombre"></span>
+            <span id="barberiaDireccion" style="font-size:12px;color:#666;"></span>
+        </div>
+        
+        <div id="citasPanel" class="citas-panel" style="display:none;">
+            <div class="citas-header">
+                <h2>📅 Mis Reservas <button class="refresh-btn" id="refreshCitasBtn">🔄 Actualizar</button></h2>
+                <button class="back-button" id="volverDeCitasBtn">← Volver a Barberos</button>
+            </div>
+            <div id="citasListContainer"><div class="loading">Cargando tus citas...</div></div>
+        </div>
+        
+        <div id="barberosContainer" class="barberos-grid"><div class="loading">Cargando barberos...</div></div>
+        <div id="reservaPanel" class="reserva-panel" style="display:none;">
+            <button class="back-button" id="volverListaBtn">← Volver a la lista de barberos</button>
+            <h3 style="margin-bottom:15px;">Reservar con <span id="barberoSeleccionado" style="color:#667eea;"></span></h3>
+            <div class="info-reserva" id="infoBarbero"></div>
+            <div class="servicios-container"><div class="servicios-titulo">📋 Selecciona un servicio</div><div id="serviciosContainer" class="servicios"></div></div>
+            <div class="calendario"><div style="display:flex;justify-content:space-between;margin:20px 0;flex-wrap:wrap;gap:10px;"><button class="back-button" id="mesAnteriorBtn">← Mes anterior</button><h3 id="mesActual"></h3><button class="back-button" id="mesSiguienteBtn">Mes siguiente →</button></div><div id="daysGrid" class="days-grid"></div><div id="horariosGrid" class="horarios-grid"></div></div>
+            <button class="reservar-btn" id="reservarBtn" disabled>Confirmar Reserva</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notificación de actualización -->
+<div id="updateNotification" class="update-notification">
+    <span>🔄 ¡Nueva versión disponible!</span>
+    <button id="updateAppBtn">Actualizar ahora</button>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, getDocs, updateDoc, doc, serverTimestamp, onSnapshot, getDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+// CONFIGURACIÓN DE VERSIÓN - CAMBIA ESTE NÚMERO CADA VEZ QUE HAGAS UN DEPLOY
+const APP_VERSION = '1.0.2';
+
+const firebaseConfig = { apiKey: "AIzaSyClzJVINdQW5De4AFT6obEDuLEXPEvc62A", authDomain: "firetvlithgow.firebaseapp.com", databaseURL: "https://firetvlithgow-default-rtdb.firebaseio.com", projectId: "firetvlithgow", storageBucket: "firetvlithgow.firebasestorage.app", messagingSenderId: "521928350411", appId: "1:521928350411:web:dd233890e4b108e820194e" };
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+setPersistence(auth, browserLocalPersistence);
+let usuarioActual = null, datosCliente = null, barberiaSeleccionada = null, barberoSeleccionado = null, servicioSeleccionado = null, fechaSeleccionada = null, horarioSeleccionado = null, fechaActual = new Date();
+let barberias = [], barberos = [], servicios = [], horariosBarberos = new Map(), reservasUnsubscribe = null;
+let citasUnsubscribe = null;
+
+function mostrarToast(m,t){const toast=document.createElement("div");toast.className=`toast ${t}`;toast.textContent=m;document.body.appendChild(toast);setTimeout(()=>toast.remove(),3000);}
+async function cargarBarberias(){try{const snapshot=await getDocs(collection(db,"barberias"));barberias=snapshot.docs.map(d=>({id:d.id,...d.data()}));const s=document.getElementById("barberiaSelect");if(!barberias.length){s.innerHTML='<option value="">No hay barberías disponibles</option>';return}s.innerHTML='<option value="">Selecciona una barbería...</option>'+barberias.map(b=>`<option value="${b.id}">${b.nombre} - ${b.direccion||'Dirección no disponible'}</option>`).join("");}catch(e){mostrarToast("Error al cargar barberías","error");}}
+function confirmarBarberia(){const id=document.getElementById("barberiaSelect").value;if(!id){mostrarToast("❌ Selecciona una barbería","error");return}barberiaSeleccionada=barberias.find(b=>b.id===id);localStorage.setItem("barberiaSeleccionada",JSON.stringify({id:barberiaSeleccionada.id,nombre:barberiaSeleccionada.nombre}));document.getElementById("barberiaSelector").style.display="none";document.getElementById("authScreen").style.display="block";}
+function cambiarBarberia(){if(usuarioActual){if(reservasUnsubscribe)reservasUnsubscribe();if(citasUnsubscribe)citasUnsubscribe();localStorage.removeItem("barberiaSeleccionada");barberiaSeleccionada=null;document.getElementById("appContent").style.display="none";document.getElementById("barberiaSelector").style.display="block";document.getElementById("reservaPanel").style.display="none";document.getElementById("citasPanel").style.display="none";document.getElementById("barberosContainer").style.display="grid";cargarBarberias();}}
+async function iniciarSesion(){const e=document.getElementById("loginEmail").value,p=document.getElementById("loginPassword").value;if(!e||!p){mostrarToast("❌ Completa todos los campos","error");return}try{const u=await signInWithEmailAndPassword(auth,e,p);usuarioActual=u.user;await cargarDatosCliente();await cargarDatosUsuario();mostrarToast("✅ Sesión iniciada","success");}catch(e){mostrarToast("❌ Error: "+e.message,"error");}}
+async function registrarse(){const n=document.getElementById("regNombre").value,e=document.getElementById("regEmail").value,t=document.getElementById("regTelefono").value,p=document.getElementById("regPassword").value;if(!n||!e||!t||!p){mostrarToast("❌ Completa todos los campos","error");return}try{const u=await createUserWithEmailAndPassword(auth,e,p);usuarioActual=u.user;await addDoc(collection(db,"usuarios"),{uid:usuarioActual.uid,nombre:n,email:e,telefono:t,rol:"cliente",barberiaId:barberiaSeleccionada.id,createdAt:serverTimestamp()});datosCliente={nombre:n,email:e,telefono:t};mostrarToast("✅ Registro exitoso","success");await cargarDatosUsuario();}catch(e){mostrarToast("❌ Error: "+e.message,"error");}}
+async function cerrarSesion(){if(reservasUnsubscribe)reservasUnsubscribe();if(citasUnsubscribe)citasUnsubscribe();await signOut(auth);usuarioActual=null;datosCliente=null;barberoSeleccionado=null;barberiaSeleccionada=null;localStorage.removeItem("barberiaSeleccionada");document.getElementById("barberiaSelector").style.display="block";document.getElementById("authScreen").style.display="none";document.getElementById("appContent").style.display="none";document.getElementById("reservaPanel").style.display="none";document.getElementById("citasPanel").style.display="none";cargarBarberias();mostrarToast("✅ Sesión cerrada","success");}
+function mostrarRegistro(){document.getElementById("loginForm").style.display="none";document.getElementById("registerForm").style.display="block";}
+function mostrarLogin(){document.getElementById("loginForm").style.display="block";document.getElementById("registerForm").style.display="none";}
+function volverALista(){if(reservasUnsubscribe)reservasUnsubscribe();barberoSeleccionado=null;servicioSeleccionado=null;fechaSeleccionada=null;horarioSeleccionado=null;document.getElementById("reservaPanel").style.display="none";document.getElementById("citasPanel").style.display="none";document.getElementById("barberosContainer").style.display="grid";renderBarberos();}
+async function cargarDatosCliente(){const q=await getDocs(query(collection(db,"usuarios"),where("uid","==",usuarioActual.uid)));if(!q.empty){const d=q.docs[0].data();datosCliente={nombre:d.nombre||usuarioActual.email,email:d.email,telefono:d.telefono||''};}else{datosCliente={nombre:usuarioActual.email,email:usuarioActual.email,telefono:''};}}
+async function cargarDatosUsuario(){document.getElementById("userName").textContent=datosCliente?.nombre||usuarioActual.email;document.getElementById("authScreen").style.display="none";document.getElementById("appContent").style.display="block";document.getElementById("currentBarberiaNombre").innerHTML=`✂️ ${barberiaSeleccionada.nombre}`;document.getElementById("barberiaDireccion").innerHTML=`📍 ${barberiaSeleccionada.direccion||'Dirección no disponible'} | 📞 ${barberiaSeleccionada.telefono||'Teléfono no disponible'}`;await cargarBarberosPorBarberia();await cargarServiciosPorBarberia();renderBarberos();}
+async function cargarHorarioBarbero(id){try{const docSnap=await getDoc(doc(db,"horariosBarberos",id));if(docSnap.exists()){horariosBarberos.set(id,docSnap.data());}else{horariosBarberos.set(id,{dia_0:{hora_inicio:"09:00",hora_fin:"18:00",activo:true},dia_1:{hora_inicio:"09:00",hora_fin:"18:00",activo:true},dia_2:{hora_inicio:"09:00",hora_fin:"18:00",activo:true},dia_3:{hora_inicio:"09:00",hora_fin:"18:00",activo:true},dia_4:{hora_inicio:"09:00",hora_fin:"18:00",activo:true},dia_5:{hora_inicio:"10:00",hora_fin:"15:00",activo:true},dia_6:{activo:false}});}}catch(e){console.error(e);}}
+async function cargarBarberosPorBarberia(){try{const q=query(collection(db,"barberos"),where("barberiaId","==",barberiaSeleccionada.id));const snap=await getDocs(q);barberos=snap.docs.map(d=>({id:d.id,...d.data()}));for(const b of barberos)await cargarHorarioBarbero(b.id);if(!barberos.length){const ejemplos=[{nombre:"Carlos Martínez",especialidad:"Corte Clásico y Barba",experiencia:"8 años",imagen:"https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400",telefono:"+521234567890",barberiaId:barberiaSeleccionada.id,bio:"Especialista en cortes clásicos",whatsapp:"521234567890"},{nombre:"Miguel Ángel Ruiz",especialidad:"Cortes Modernos",experiencia:"5 años",imagen:"https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400",barberiaId:barberiaSeleccionada.id,bio:"Apasionado por cortes modernos",whatsapp:"521234567891"}];for(const b of ejemplos)await addDoc(collection(db,"barberos"),b);const newSnap=await getDocs(q);barberos=newSnap.docs.map(d=>({id:d.id,...d.data()}));}}catch(e){console.error(e);barberos=[];}}
+async function cargarServiciosPorBarberia(){try{const q=query(collection(db,"servicios"),where("barberiaId","==",barberiaSeleccionada.id));const snap=await getDocs(q);servicios=snap.docs.map(d=>({id:d.id,...d.data()}));if(!servicios.length){const ejemplos=[{nombre:"Corte de Cabello",duracion:30,precio:15,barberiaId:barberiaSeleccionada.id},{nombre:"Afeitado Clásico",duracion:25,precio:12,barberiaId:barberiaSeleccionada.id},{nombre:"Corte + Barba",duracion:50,precio:25,barberiaId:barberiaSeleccionada.id},{nombre:"Corte Infantil",duracion:20,precio:10,barberiaId:barberiaSeleccionada.id}];for(const s of ejemplos)await addDoc(collection(db,"servicios"),s);const newSnap=await getDocs(q);servicios=newSnap.docs.map(d=>({id:d.id,...d.data()}));}}catch(e){console.error(e);servicios=[];}}
+function renderBarberos(){const c=document.getElementById("barberosContainer");if(!barberos.length){c.innerHTML='<div class="loading">No hay barberos disponibles</div>';return}c.innerHTML=barberos.map(b=>`<div class="barbero-card" data-id="${b.id}"><div class="barbero-image" style="background-image:url('${b.imagen||"https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=400"}')"></div><div class="barbero-info"><div class="barbero-nombre">✂️ ${b.nombre}</div><div class="barbero-especialidad">🎯 ${b.especialidad||'Especialista'}</div><div class="barbero-telefono"><div class="barbero-telefono-info"><span>📞</span><strong>${b.telefono||b.whatsapp||'No disponible'}</strong></div>${b.telefono||b.whatsapp?`<button class="btn-whatsapp-small whatsapp-chat" data-telefono="${b.whatsapp||b.telefono}" data-nombre="${b.nombre}">📱 WhatsApp</button>`:''}</div><div class="barbero-experiencia">⭐ ${b.experiencia||'Experiencia no especificada'}</div>${b.bio?`<div class="barbero-bio"><strong>📝 Sobre mí</strong>${b.bio}</div>`:''}<button class="seleccionar-btn">📅 Reservar cita</button></div></div>`).join("");
+document.querySelectorAll('.seleccionar-btn').forEach((btn,idx)=>{const card=btn.closest('.barbero-card');if(card){btn.addEventListener('click',()=>seleccionarBarbero(card.dataset.id));}});
+document.querySelectorAll('.whatsapp-chat').forEach(btn=>{btn.addEventListener('click',(e)=>{e.stopPropagation();const telefono=btn.dataset.telefono,nombre=btn.dataset.nombre;if(telefono){const mensaje=`Hola ${nombre}, vi tu perfil en BarberApp.`;window.open(`https://wa.me/${telefono.replace(/[^0-9]/g,'')}?text=${encodeURIComponent(mensaje)}`,'_blank');}else{mostrarToast("Sin teléfono","error");}});});}
+function seleccionarBarbero(id){barberoSeleccionado=barberos.find(b=>b.id===id);servicioSeleccionado=null;fechaSeleccionada=null;horarioSeleccionado=null;fechaActual=new Date();document.getElementById("barberoSeleccionado").innerHTML=barberoSeleccionado.nombre;document.getElementById("infoBarbero").innerHTML=`<p>📞 ${barberoSeleccionado.telefono||"No disponible"}</p><p>🎯 ${barberoSeleccionado.especialidad||"No especificada"}</p>`;document.getElementById("reservaPanel").style.display="block";document.getElementById("citasPanel").style.display="none";document.getElementById("barberosContainer").style.display="none";renderServicios();renderCalendario();iniciarEscuchaReservas();}
+function iniciarEscuchaReservas(){if(reservasUnsubscribe)reservasUnsubscribe();reservasUnsubscribe=onSnapshot(query(collection(db,"reservas"),where("barbero_id","==",barberoSeleccionado.id)),()=>{if(fechaSeleccionada)renderHorarios();});}
+function renderServicios(){const c=document.getElementById("serviciosContainer");if(!servicios.length){c.innerHTML="<p>Cargando...</p>";return}c.innerHTML=servicios.map(s=>`<button class="servicio-btn ${servicioSeleccionado?.id===s.id?'selected':''}" data-id="${s.id}">${s.nombre}<br><small>⏱️ ${s.duracion||30} min | 💰 $${s.precio||0}</small></button>`).join("");document.querySelectorAll('.servicio-btn').forEach(btn=>btn.addEventListener('click',()=>seleccionarServicio(btn.dataset.id)));}
+function seleccionarServicio(id){servicioSeleccionado=servicios.find(s=>s.id===id);renderServicios();verificarBotonReserva();}
+function obtenerHorarioPorDia(fecha){const diaIndex=fecha.getDay()===0?6:fecha.getDay()-1;const h=horariosBarberos.get(barberoSeleccionado.id);return h?h[`dia_${diaIndex}`]:null;}
+function renderCalendario(){const y=fechaActual.getFullYear(),m=fechaActual.getMonth();const meses=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];document.getElementById("mesActual").textContent=`${meses[m]} ${y}`;const firstDay=new Date(y,m,1),startDay=(firstDay.getDay()+6)%7,daysInMonth=new Date(y,m+1,0).getDate();let days="";for(let i=0;i<startDay;i++)days+='<div class="day-cell disabled"></div>';const today=new Date();today.setHours(0,0,0,0);for(let d=1;d<=daysInMonth;d++){const fecha=new Date(y,m,d),fechaStr=fecha.toISOString().split('T')[0],isPast=fecha<today,horario=obtenerHorarioPorDia(fecha),isWorking=horario&&horario.activo===true,disabled=isPast||!isWorking;days+=`<div class="day-cell ${disabled?'disabled':''} ${fechaSeleccionada===fechaStr?'selected':''}" data-fecha="${fechaStr}" onclick="${!disabled?`seleccionarFecha('${fechaStr}')`:''}">${d}</div>`;}document.getElementById("daysGrid").innerHTML=days;}
+window.seleccionarFecha=function(f){fechaSeleccionada=f;horarioSeleccionado=null;renderCalendario();renderHorarios();verificarBotonReserva();};
+async function renderHorarios(){if(!fechaSeleccionada||!barberoSeleccionado){document.getElementById("horariosGrid").innerHTML="<p>📅 Selecciona fecha</p>";return}const reservasSnap=await getDocs(query(collection(db,"reservas"),where("barbero_id","==",barberoSeleccionado.id),where("fecha","==",fechaSeleccionada)));const ocupados=reservasSnap.docs.map(d=>d.data().hora);const fecha=new Date(fechaSeleccionada),horario=obtenerHorarioPorDia(fecha);if(!horario||!horario.activo){document.getElementById("horariosGrid").innerHTML="<p>📅 No trabaja este día</p>";return}const inicio=parseInt(horario.hora_inicio.split(':')[0]),fin=parseInt(horario.hora_fin.split(':')[0]);let disponibles=[];for(let h=inicio;h<fin;h++){disponibles.push(`${h.toString().padStart(2,'0')}:00`,`${h.toString().padStart(2,'0')}:30`);}const html=disponibles.map(h=>`<button class="horario-btn ${ocupados.includes(h)?'disabled':''} ${horarioSeleccionado===h?'selected':''}" data-hora="${h}" ${ocupados.includes(h)?'disabled':''} onclick="${!ocupados.includes(h)?`seleccionarHorario('${h}')`:''}">🕐 ${h}</button>`).join("");document.getElementById("horariosGrid").innerHTML=html||"<p>Sin horarios</p>";}
+window.seleccionarHorario=function(h){horarioSeleccionado=h;renderHorarios();verificarBotonReserva();};
+function verificarBotonReserva(){document.getElementById("reservarBtn").disabled=!(servicioSeleccionado&&fechaSeleccionada&&horarioSeleccionado);}
+function cambiarMes(d){fechaActual.setMonth(fechaActual.getMonth()+d);fechaSeleccionada=null;horarioSeleccionado=null;renderCalendario();renderHorarios();verificarBotonReserva();}
+async function confirmarReserva(){if(!servicioSeleccionado||!fechaSeleccionada||!horarioSeleccionado){mostrarToast("❌ Completa campos","error");return}try{await addDoc(collection(db,"reservas"),{cliente_uid:usuarioActual.uid,cliente_nombre:datosCliente?.nombre||'Cliente',cliente_telefono:datosCliente?.telefono||'',barbero_id:barberoSeleccionado.id,barbero_nombre:barberoSeleccionado.nombre,servicio_id:servicioSeleccionado.id,servicio_nombre:servicioSeleccionado.nombre,barberiaId:barberiaSeleccionada.id,barberia_nombre:barberiaSeleccionada.nombre,fecha:fechaSeleccionada,hora:horarioSeleccionado,duracion:servicioSeleccionado.duracion,precio:servicioSeleccionado.precio,estado:"confirmada",createdAt:serverTimestamp()});mostrarToast(`✅ ¡Reserva confirmada!`,"success");servicioSeleccionado=null;fechaSeleccionada=null;horarioSeleccionado=null;renderServicios();renderCalendario();renderHorarios();verificarBotonReserva();}catch(e){mostrarToast("❌ Error al reservar","error");console.error(e);}}
+
+async function cargarCitasUsuario(){
+    if(citasUnsubscribe)citasUnsubscribe();
+    const contenedor = document.getElementById("citasListContainer");
+    contenedor.innerHTML = '<div class="loading">Cargando tus citas...</div>';
+    try {
+        const q = query(collection(db, "reservas"), where("cliente_uid", "==", usuarioActual.uid));
+        const querySnapshot = await getDocs(q);
+        if(querySnapshot.empty){
+            contenedor.innerHTML = `<div class="citas-empty">📭 No tienes reservas aún. ¡Agenda tu primera cita!</div>`;
+            return;
+        }
+        let reservas = [];
+        querySnapshot.forEach(doc => {
+            reservas.push({ id: doc.id, ...doc.data() });
+        });
+        reservas.sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        let html = `<div class="citas-grid">`;
+        for(const c of reservas){
+            const fechaFormateada = c.fecha ? new Date(c.fecha).toLocaleDateString('es-ES',{year:'numeric',month:'long',day:'numeric'}) : c.fecha;
+            let telefonoBarbero = "";
+            if(c.barbero_id){
+                try {
+                    const barberoDoc = await getDoc(doc(db, "barberos", c.barbero_id));
+                    if(barberoDoc.exists()){
+                        telefonoBarbero = barberoDoc.data().telefono || barberoDoc.data().whatsapp || "";
+                    }
+                } catch(e) { console.error("Error al obtener teléfono del barbero:", e); }
+            }
+            html += `
+                <div class="cita-card" data-id="${c.id}">
+                    <div class="cita-info">
+                        <h3>✂️ ${c.servicio_nombre || 'Servicio'}</h3>
+                        <div class="cita-details">
+                            <span>👤 ${c.barbero_nombre || 'Barbero'}</span>
+                            <span>🏢 ${c.barberia_nombre || 'Barbería'}</span>
+                            <span>📅 ${fechaFormateada}</span>
+                            <span>⏰ ${c.hora || 'Hora'}</span>
+                            <span>💰 $${c.precio || 0}</span>
+                            <span class="cita-estado estado-${c.estado || 'confirmada'}">${(c.estado || 'confirmada').toUpperCase()}</span>
+                        </div>
+                    </div>
+                    <div class="cita-actions">
+                        ${telefonoBarbero ? `<button class="btn-whatsapp-cita" data-telefono="${telefonoBarbero}" data-nombre="${c.barbero_nombre}" data-fecha="${fechaFormateada}" data-hora="${c.hora}">💬 WhatsApp</button>` : ''}
+                        ${c.estado !== 'cancelada' ? `<button class="btn-cancelar-cita" data-id="${c.id}">Cancelar</button>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+        html += `</div>`;
+        contenedor.innerHTML = html;
+        document.querySelectorAll('.btn-whatsapp-cita').forEach(btn=>{
+            btn.addEventListener('click',(e)=>{
+                e.stopPropagation();
+                const telefono = btn.dataset.telefono;
+                const nombre = btn.dataset.nombre;
+                const fecha = btn.dataset.fecha;
+                const hora = btn.dataset.hora;
+                if(telefono){
+                    const mensaje = `Hola ${nombre}, tengo una cita agendada para el ${fecha} a las ${hora} a través de BarberApp. ✂️`;
+                    window.open(`https://wa.me/${telefono.replace(/[^0-9]/g,'')}?text=${encodeURIComponent(mensaje)}`,'_blank');
+                }
+            });
+        });
+        document.querySelectorAll('.btn-cancelar-cita').forEach(btn=>{
+            btn.addEventListener('click', async (e)=>{
+                e.stopPropagation();
+                const reservaId = btn.dataset.id;
+                if(confirm("¿Cancelar esta reserva?")){
+                    try{
+                        await updateDoc(doc(db, "reservas", reservaId), { estado: "cancelada" });
+                        mostrarToast("Cita cancelada correctamente", "success");
+                        await cargarCitasUsuario();
+                    } catch(err){
+                        mostrarToast("Error al cancelar: " + err.message, "error");
+                    }
+                }
+            });
+        });
+    } catch(error){
+        console.error("Error detallado al cargar citas:", error);
+        contenedor.innerHTML = `<div class="citas-empty">⚠️ Error al cargar tus citas: ${error.message}. Verifica tu conexión.</div>`;
+    }
+}
+
+function mostrarMisCitas(){
+    document.getElementById("citasPanel").style.display="block";
+    document.getElementById("barberosContainer").style.display="none";
+    document.getElementById("reservaPanel").style.display="none";
+    cargarCitasUsuario();
+}
+
+document.getElementById('confirmarBarberiaBtn').addEventListener('click',confirmarBarberia);
+document.getElementById('cambiarBarberiaBtn').addEventListener('click',cambiarBarberia);
+document.getElementById('logoutBtn').addEventListener('click',cerrarSesion);
+document.getElementById('loginBtn').addEventListener('click',iniciarSesion);
+document.getElementById('registerBtn').addEventListener('click',registrarse);
+document.getElementById('showRegisterBtn').addEventListener('click',mostrarRegistro);
+document.getElementById('showLoginBtn').addEventListener('click',mostrarLogin);
+document.getElementById('volverListaBtn').addEventListener('click',volverALista);
+document.getElementById('mesAnteriorBtn').addEventListener('click',()=>cambiarMes(-1));
+document.getElementById('mesSiguienteBtn').addEventListener('click',()=>cambiarMes(1));
+document.getElementById('reservarBtn').addEventListener('click',confirmarReserva);
+document.getElementById('verMisCitasBtn').addEventListener('click',mostrarMisCitas);
+document.getElementById('volverDeCitasBtn').addEventListener('click',()=>{
+    document.getElementById("citasPanel").style.display="none";
+    document.getElementById("barberosContainer").style.display="grid";
+    renderBarberos();
+});
+document.getElementById('refreshCitasBtn').addEventListener('click',()=>{
+    if(document.getElementById("citasPanel").style.display === "block"){
+        cargarCitasUsuario();
+    }
+});
+
+async function iniciar(){const g=localStorage.getItem("barberiaSeleccionada");if(g){const p=JSON.parse(g);barberiaSeleccionada=p;document.getElementById("barberiaSelector").style.display="none";document.getElementById("authScreen").style.display="block";const u=auth.currentUser;if(u){usuarioActual=u;await cargarDatosCliente();if(barberiaSeleccionada)await cargarDatosUsuario();}}else{document.getElementById("barberiaSelector").style.display="block";await cargarBarberias();}}
+iniciar();
+onAuthStateChanged(auth,async(u)=>{if(u && !usuarioActual){usuarioActual=u;await cargarDatosCliente();if(barberiaSeleccionada)await cargarDatosUsuario();}});
+
+// REGISTRO DEL SERVICE WORKER CON VERSIÓN
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        const swUrl = `/sw.js?v=${APP_VERSION}`;
+        navigator.serviceWorker.register(swUrl)
+            .then(registration => {
+                console.log('SW registrado con versión:', APP_VERSION);
+                // Verificar actualizaciones cada 30 segundos
+                setInterval(() => {
+                    registration.update();
+                }, 30000);
+            })
+            .catch(err => console.log('SW error:', err));
+    });
+}
+
+// ESCUCHAR MENSAJES DEL SERVICE WORKER
+if (navigator.serviceWorker) {
+    navigator.serviceWorker.addEventListener('message', event => {
+        if (event.data === 'newVersionAvailable') {
+            const notification = document.getElementById('updateNotification');
+            notification.style.display = 'flex';
+        }
+    });
+}
+
+// BOTÓN PARA ACTUALIZAR
+document.getElementById('updateAppBtn').addEventListener('click', () => {
+    document.getElementById('updateNotification').style.display = 'none';
+    window.location.reload();
+});
+
+console.log(`📱 BarberApp versión ${APP_VERSION} cargada`);
+</script>
+</body>
+</html>
